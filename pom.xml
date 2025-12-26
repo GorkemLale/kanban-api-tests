@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    
+    <!-- Maven versiyonu -->
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- Proje bilgileri -->
+    <groupId>com.kanban</groupId>           <!-- Şirket/organizasyon adı gibi -->
+    <artifactId>kanban-api-tests</artifactId>  <!-- Proje adı -->
+    <version>1.0-SNAPSHOT</version>         <!-- Proje versiyonu -->
+    
+    <!-- Proje adı (opsiyonel) -->
+    <name>Kanban Board API Tests</name>
+    <description>REST Assured ile Kanban Board API testleri</description>
+    
+    <!-- Java versiyonu ayarları -->
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>  <!-- Java 11 kullan -->
+        <maven.compiler.target>11</maven.compiler.target>  <!-- Java 11'e compile et -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    
+    <!-- Bağımlılıklar (Dependencies) - Burası çok önemli! -->
+    <dependencies>
+        
+        <!-- REST Assured - API testi için ana kütüphane -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>5.3.0</version>
+            <scope>test</scope>  <!-- Sadece test sırasında kullan -->
+        </dependency>
+        
+        <!-- JUnit 4 - Test framework'ü -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- Hamcrest - Assertion'lar için (equalTo, hasSize gibi) -->
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest</artifactId>
+            <version>2.2</version>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- JSON Path - JSON response'larda gezinmek için -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path</artifactId>
+            <version>5.3.0</version>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- JSON Schema Validation - JSON yapısını doğrulamak için -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>5.3.0</version>
+            <scope>test</scope>
+        </dependency>
+        
+    </dependencies>
+    
+    <!-- Build ayarları -->
+    <build>
+        <plugins>
+            <!-- Maven Surefire Plugin - Testleri çalıştırmak için -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.2</version>
+            </plugin>
+        </plugins>
+    </build>
+    
+</project>
